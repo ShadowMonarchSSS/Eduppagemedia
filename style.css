@@ -1,0 +1,165 @@
+/* ...existing code... */
+/* Reset & variables */
+:root {
+  --sidebar-w: 140px;
+  --header-h: 60px;
+  --gap: 8px;
+  --accent: #2C70A3;
+  --bg: #ffffff;
+  --muted: #f4f6f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: #111; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  height: var(--header-h);
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  z-index: 1200;
+}
+.site-header .header-left { display:flex; gap:12px; align-items:center; }
+.site-header .header-right { display:flex; gap:12px; align-items:center; }
+.site-header img.icon { width:28px; height:28px; }
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  padding-top: var(--header-h);
+  background: #f3fbff;
+  border-right: 1px solid rgba(0,0,0,0.06);
+  z-index: 1100;
+}
+.sidebar nav ul { list-style: none; display: flex; flex-direction: column; gap: 6px; padding: 12px; }
+.sidebar nav li { display:flex; align-items:center; gap:10px; padding: 10px; border-radius:6px; cursor:pointer; }
+.sidebar nav li.active, .sidebar nav li:hover { background: rgba(0,0,0,0.03); transform: translateX(2px); }
+.sidebar nav img { width:22px; height:auto; }
+
+/* Main area */
+.main {
+  margin-left: var(--sidebar-w);
+  padding: 12px 16px 40px;
+}
+
+/* topbar */
+.topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
+.tabs { display:flex; gap:6px; }
+.tab { background:transparent; border:0; padding:8px 12px; cursor:pointer; border-radius:6px; }
+.tab.active { background:#e7f2fb; color:var(--accent); font-weight:600; }
+.controls { display:flex; gap:8px; align-items:center; }
+
+/* Title */
+.title { text-align:center; font-size:32px; margin: 10px 0 14px; }
+
+/* Schedule layout */
+.schedule-wrap { display:flex; gap:12px; align-items:start; }
+
+/* Days column */
+.days-column {
+  width: 78px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding-top:6px;
+}
+.day-label {
+  height: 95px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-weight:600;
+  color:#222;
+  background: transparent;
+}
+.day-label .date { font-weight:400; font-size:13px; color:#666; margin-top:6px; }
+
+/* Right side: times + grid */
+.right-area { flex:1; min-width: 360px; }
+.time-bar {
+  display:grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap:6px;
+  margin-bottom:6px;
+  padding:6px;
+  background: rgba(255,255,255,0.9);
+}
+.time-cell { text-align:center; font-weight:600; font-size:13px; color:#111; padding:8px 6px; border-bottom:1px solid rgba(0,0,0,0.04); }
+.time-small { display:block; font-weight:400; font-size:12px; color:#666; margin-top:4px; }
+
+/* Grid area: 5 rows (days) x 10 columns (time slots) */
+.schedule-grid {
+  display:grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-auto-rows: 95px;
+  gap: 6px;
+  background: transparent;
+}
+
+/* Card base */
+.card {
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  word-break:break-word;
+  font-size:14px;
+}
+.card .card-title { font-weight:700; font-size:16px; margin-bottom:6px; }
+.card .card-meta { font-size:12px; color:#333; opacity:0.9; }
+
+/* Color variants */
+.card.purple { background:#E6B3FF; }
+.card.pink { background:#FFD6D6; }
+.card.orange { background:#FFDAAF; }
+.card.aqua { background:#E6FFFF; }
+.card.cyan { background:#80E6FF; }
+.card.gray { background:#D3D3D3; }
+
+/* Make cards span visually (we rely on inline grid-placement styles) */
+.card[style*="grid-column"] { /* nothing needed, placeholder to show we use inline placement */ }
+
+/* Responsive behavior */
+@media (max-width: 1200px) {
+  :root { --sidebar-w: 80px; }
+  .main { margin-left: var(--sidebar-w); }
+  .days-column { width: 64px; }
+  .time-bar { grid-auto-columns: 1fr; grid-template-columns: repeat(8, 1fr); }
+  .schedule-grid { grid-template-columns: repeat(8, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .sidebar { display:none; }
+  .main { margin-left: 0; padding: 8px; }
+  .schedule-wrap { flex-direction: column; }
+  .days-column { display:flex; flex-direction:row; gap:6px; overflow:auto; width:100%; }
+  .day-label { min-width: 78px; height: 70px; }
+  .time-bar { overflow:auto; grid-auto-flow: column; grid-auto-columns: minmax(120px, 1fr); }
+  .schedule-grid { overflow:auto; min-width: 760px; grid-auto-flow: row; }
+}
+
+@media (max-width: 420px) {
+  .title { font-size:20px; }
+  .time-cell { font-size:12px; }
+  .card .card-title { font-size:14px; }
+  .card .card-meta { font-size:11px; }
+}
+
+/* Accessibility focus */
+button:focus, .tab:focus { outline: 2px solid rgba(44,112,163,0.35); outline-offset:2px; }
+
+/* ...existing code... */

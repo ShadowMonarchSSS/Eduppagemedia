@@ -1,0 +1,176 @@
+<!-- ...existing code... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edupage — Schedule</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="menu-btn" aria-label="Toggle menu">
+        <img width="30px" src="menu-icon.png" alt="" />
+      </button>
+      <span class="brand">Start</span>
+    </div>
+
+    <div class="header-right">
+      <img class="icon" src="chatic.png" alt="chat" />
+      <div class="header-info">
+        <span class="help">?</span>
+        <select class="user-select" aria-label="Account">
+          <option>You joined as Ansar Gabit</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Main navigation">
+    <nav>
+      <ul>
+        <li><img src="star.svg" alt=""><span>Введение</span></li>
+        <li><img src="bell.svg" alt=""><span>Уведомления</span></li>
+        <li><img src="web.svg" alt=""><span>Веб-страница</span></li>
+        <li><img src="journal.svg" alt=""><span>Классный журнал</span></li>
+        <li><img src="grade.svg" alt=""><span>Оценки</span></li>
+        <li><img src="plan.svg" alt=""><span>Учебный план</span></li>
+        <li><img src="results.svg" alt=""><span>Результаты</span></li>
+        <li class="active"><img src="book.svg" alt=""><span>Обучение</span></li>
+        <li><img src="contact.svg" alt=""><span>Связь</span></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="tabs">
+        <button class="tab active">МОЕ РАСПИСАНИЕ</button>
+        <button class="tab">КЛАССЫ</button>
+      </div>
+      <div class="controls">
+        <button class="nav-btn">&lt;&lt;</button>
+        <button class="nav-btn">СЕГОДНЯ</button>
+        <button class="nav-btn">&gt;&gt;</button>
+      </div>
+    </div>
+
+    <h1 class="title">2F-1 - AF</h1>
+
+    <section class="schedule-wrap" aria-label="Weekly schedule">
+      <div class="days-column">
+        <div class="day-label">Пн<br><span class="date">15/09</span></div>
+        <div class="day-label">Вт<br><span class="date">16/09</span></div>
+        <div class="day-label">Ср<br><span class="date">17/09</span></div>
+        <div class="day-label">Чт<br><span class="date">18/09</span></div>
+        <div class="day-label">Пт<br><span class="date">19/09</span></div>
+      </div>
+
+      <div class="right-area">
+        <div class="time-bar">
+          <div class="time-cell">1<br><span class="time-small">8:30 - 9:15</span></div>
+          <div class="time-cell">2<br><span class="time-small">9:20 - 10:05</span></div>
+          <div class="time-cell">3<br><span class="time-small">10:15 - 11:00</span></div>
+          <div class="time-cell">4<br><span class="time-small">11:05 - 11:50</span></div>
+          <div class="time-cell">5<br><span class="time-small">11:55 - 12:40</span></div>
+          <div class="time-cell">6<br><span class="time-small">12:45 - 13:30</span></div>
+          <div class="time-cell">7<br><span class="time-small">13:35 - 14:20</span></div>
+          <div class="time-cell">8<br><span class="time-small">14:25 - 15:10</span></div>
+          <div class="time-cell">9<br><span class="time-small">15:20 - 16:05</span></div>
+          <div class="time-cell">10<br><span class="time-small">16:10 - 16:55</span></div>
+        </div>
+
+        <div class="schedule-grid" role="grid">
+          <!-- Row 1 (Пн) -->
+          <div class="card purple" style="grid-row: 1; grid-column: 1 / span 2;">
+            <div class="card-title">КМ2. ОН 2.1-2.3. Math</div>
+            <div class="card-meta">Нұртілеу Шабден</div>
+          </div>
+
+          <div class="card pink" style="grid-row: 1; grid-column: 3 / span 2;">
+            <div class="card-title">ЖММ1. Дене қасиеттерін дамыту және жетілдіру</div>
+            <div class="card-meta">Тилентаев Канат</div>
+          </div>
+
+          <div class="card orange" style="grid-row: 1; grid-column: 5 / span 2;">
+            <div class="card-title">КМ1. ОН1.1-1.3. Кат</div>
+            <div class="card-meta">Саулебекова Данагуль</div>
+          </div>
+
+          <div class="card aqua" style="grid-row: 1; grid-column: 8 / span 1;">
+            <div class="card-title">КМ3.ОH 3.1-3.3</div>
+            <div class="card-meta">Текібаева Жанса</div>
+          </div>
+
+          <!-- Row 2 (Вт) -->
+          <div class="card orange" style="grid-row: 2; grid-column: 1 / span 2;">
+            <div class="card-title">КМ1. ОН1.1-1.3. Кат</div>
+            <div class="card-meta">Саулебекова Данагуль</div>
+          </div>
+
+          <div class="card pink" style="grid-row: 2; grid-column: 3 / span 2;">
+            <div class="card-title">ЖММ1. Дене қасиеттерін дамыту және жетілдіру</div>
+            <div class="card-meta">Тилентаев Канат</div>
+          </div>
+
+          <div class="card aqua" style="grid-row: 2; grid-column: 5 / span 3;">
+            <div class="card-title">КМ3.ОH 3.1-3.3. Web-бағдарламалау</div>
+            <div class="card-meta">Текібаева Жанса</div>
+          </div>
+
+          <!-- Row 3 (Ср) -->
+          <div class="card orange" style="grid-row: 3; grid-column: 1 / span 2;">
+            <div class="card-title">Факультативтік ағылшын тілі</div>
+            <div class="card-meta">Саулебекова Данагуль</div>
+          </div>
+
+          <div class="card purple" style="grid-row: 3; grid-column: 3 / span 2;">
+            <div class="card-title">КМ2. ОН 2.1-2.3. Math</div>
+            <div class="card-meta">Нұртілеу Шабден</div>
+          </div>
+
+          <div class="card aqua" style="grid-row: 3; grid-column: 5 / span 3;">
+            <div class="card-title">КМ3.ОH 3.1-3.3. Web-бағдарламалау</div>
+            <div class="card-meta">Текібаева Жанса</div>
+          </div>
+
+          <!-- Row 4 (Чт) -->
+          <div class="card purple" style="grid-row: 4; grid-column: 1 / span 2;">
+            <div class="card-title">КМ2. ОН 2.1-2.3. Math</div>
+            <div class="card-meta">Нұртілеу Шабден</div>
+          </div>
+
+          <div class="card aqua" style="grid-row: 4; grid-column: 3 / span 3;">
+            <div class="card-title">КМ3.ОH 3.1-3.3. Web-бағдарламалау</div>
+            <div class="card-meta">Текібаева Жанса</div>
+          </div>
+
+          <div class="card cyan" style="grid-row: 4; grid-column: 6 / span 1;">
+            <div class="card-title">Tc</div>
+            <div class="card-meta">Құттыжона Мунірa</div>
+          </div>
+
+          <!-- Row 5 (Пт) -->
+          <div class="card purple" style="grid-row: 5; grid-column: 1 / span 2;">
+            <div class="card-title">КМ2. ОН 2.1-2.3. Math</div>
+            <div class="card-meta">Нұртілеу Шабден</div>
+          </div>
+
+          <div class="card gray" style="grid-row: 5; grid-column: 3 / span 2;">
+            <div class="card-title">КМ 1.ОН 1.4. Іскерлік мақсатта екінші шетел тілін қолдану</div>
+            <div class="card-meta">Аккаа Эмре</div>
+          </div>
+
+          <div class="card aqua" style="grid-row: 5; grid-column: 5 / span 3;">
+            <div class="card-title">КМ3.ОH 3.1-3.3. Web-бағдарламалау</div>
+            <div class="card-meta">Текібаева Жанса</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
+<!-- ...existing code... -->
